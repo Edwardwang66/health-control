@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>百岁陪伴 · 回归健康</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>百岁陪伴</h1>
+    <p class="subtitle">从声音 · 温度 · 心态 · 情绪 · 微习惯，温柔地提醒你回归健康</p>
+    <div class="score-ring">
+      <span id="todayScore">--</span>
+      <small>今日健康分</small>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 声音频率 -->
+    <section class="card" id="sound-card">
+      <h2>🔊 声音频率</h2>
+      <p class="hint">长期处在嘈杂环境会推高压力激素。点开始测一下你当前环境的噪声与主频。</p>
+      <div class="sound-readout">
+        <div><b id="soundLevel">--</b><small>响度 dB(近似)</small></div>
+        <div><b id="soundFreq">--</b><small>主频 Hz</small></div>
+      </div>
+      <canvas id="soundViz" width="320" height="60"></canvas>
+      <div class="row">
+        <button id="soundStart" class="btn">开始监测</button>
+        <button id="soundStop" class="btn ghost" disabled>停止</button>
+      </div>
+      <p class="advice" id="soundAdvice"></p>
+    </section>
+
+    <!-- 2. 温度 -->
+    <section class="card" id="temp-card">
+      <h2>🌡️ 温度</h2>
+      <p class="hint">记录体温或所处环境温度，偏离舒适区时给你提醒。</p>
+      <div class="row">
+        <label>体温 ℃ <input type="number" id="bodyTemp" step="0.1" placeholder="36.5" /></label>
+        <label>环境 ℃ <input type="number" id="envTemp" step="0.5" placeholder="24" /></label>
+        <button id="tempSave" class="btn">记录</button>
+      </div>
+      <p class="advice" id="tempAdvice"></p>
+    </section>
+
+    <!-- 3. 心态 -->
+    <section class="card" id="mind-card">
+      <h2>🧘 心态</h2>
+      <p class="hint">用一句话回应今天的引导问题，给自己一个停顿。</p>
+      <p class="prompt" id="mindPrompt"></p>
+      <textarea id="mindInput" rows="3" placeholder="写下此刻的想法……"></textarea>
+      <div class="row">
+        <button id="mindSave" class="btn">保存</button>
+        <button id="mindNew" class="btn ghost">换一个问题</button>
+      </div>
+      <p class="advice" id="mindAdvice"></p>
+    </section>
+
+    <!-- 4. 情绪 -->
+    <section class="card" id="mood-card">
+      <h2>😊 情绪</h2>
+      <p class="hint">选一个最贴近现在的情绪，时间久了能看到自己的趋势。</p>
+      <div class="mood-grid" id="moodGrid"></div>
+      <canvas id="moodTrend" width="320" height="70"></canvas>
+      <p class="advice" id="moodAdvice"></p>
+    </section>
+
+    <!-- 5. 生活微习惯 -->
+    <section class="card" id="habit-card">
+      <h2>🌱 生活微习惯</h2>
+      <p class="hint">每天勾掉这几件小事，复利累积出长寿体质。</p>
+      <ul class="habit-list" id="habitList"></ul>
+      <p class="advice" id="habitAdvice"></p>
+    </section>
+
+    <!-- 提醒设置 -->
+    <section class="card" id="remind-card">
+      <h2>⏰ 提醒</h2>
+      <div class="row">
+        <label>每隔
+          <input type="number" id="remindMins" value="60" min="5" style="width:64px" /> 分钟提醒我
+        </label>
+        <button id="remindOn" class="btn">开启提醒</button>
+        <button id="remindOff" class="btn ghost">关闭</button>
+      </div>
+      <p class="advice" id="remindStatus">提醒未开启</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>数据只存在你自己的浏览器里（localStorage），不上传任何服务器。</p>
+    <button id="exportBtn" class="btn ghost">导出我的数据</button>
+    <button id="resetBtn" class="btn ghost danger">清空数据</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
